@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonderful Indonesia</title>
+
+<style>
+:root{
+    --hijau:#2e7d32;
+    --biru:#1565c0;
+    --biru-muda:#64b5f6;
+    --putih:#ffffff;
+    --gelap:#263238;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    color:var(--gelap);
+}
+
+/* ===== HAMBURGER ===== */
+.menu-toggle{
+    display:none;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+    z-index:1100;
+}
+
+/* Overlay */
+.overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.4);
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:900;
+}
+
+.overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ===== RESPONSIVE NAVBAR ===== */
+@media(max-width:768px){
+
+    header{
+        flex-direction:row;
+    }
+
+    nav{
+        position:fixed;
+        top:0;
+        right:-250px;
+        height:100vh;
+        width:230px;
+        background:white;
+        display:flex;
+        flex-direction:column;
+        padding-top:90px;
+        transition:.4s ease;
+        box-shadow:-5px 0 20px rgba(0,0,0,.15);
+        z-index:1000;
+    }
+
+    nav a{
+        color:white;
+        padding:15px 25px;
+        margin:0;
+        border-bottom:1px solid #eee;
+        font-weight:500;
+    }
+
+    nav a:hover{
+        background:#f5f5f5;
+    }
+
+    nav.active{
+        right:0;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+}
+
+/* ================= HEADER ================= */
+header{
+    position:sticky;
+    top:0;
+    background:linear-gradient(90deg,var(--hijau),var(--biru));
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    height:40px;
+    border-radius:50%;
+}
+
+.logo span{
+    color:white;
+    font-weight:600;
+    font-size:18px;
+}
+
+nav a{
+    color:#333;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a:hover{
+    opacity:.7;
+}
+
+/* ================= HERO ================= */
+.menu{
+    min-height:90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+    color:white;
+}
+
+.menu-text{
+    max-width:600px;
+}
+
+.menu-text h1{
+    font-size:42px;
+}
+
+.menu-text p{
+    margin:15px 0;
+}
+
+.menu-text button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:var(--hijau);
+    color:white;
+    cursor:pointer;
+}
+
+/* ================= SECTION ================= */
+section{
+    padding:80px 8%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:var(--hijau);
+}
+
+/* ================= EVENT SLIDER ================= */
+.slider{
+    overflow:hidden;
+}
+
+.slide-track{
+    display:flex;
+    width:calc(320px * 8);
+    animation:scroll 20s linear infinite;
+}
+
+.slide{
+    width:300px;
+    margin:0 15px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+.slide img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.slide div{
+    padding:15px;
+}
+
+@keyframes scroll{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+/* ================= DESTINASI ================= */
+.destinasi{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    display:flex;
+    flex-direction:column;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card div{
+    padding:15px;
+    flex-grow:1;
+}
+
+.card h3{
+    margin-bottom:8px;
+    color:var(--hijau);
+}
+
+/* ================= TESTIMONI ================= */
+.testimoni{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.testi{
+    background:linear-gradient(135deg,var(--biru),var(--biru-muda));
+    color:white;
+    padding:25px;
+    border-radius:15px;
+}
+
+/* ================= CONTACT ================= */
+.contact-section{
+    background:#f5f5f5;
+}
+
+.contact{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:left;
+}
+
+.contact-left h2{
+    text-align:left;
+    margin-bottom:15px;
+    color:#222;
+}
+
+.contact-left p{
+    color:#555;
+}
+
+.contact-right input,
+.contact-right textarea{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:15px;
+    border-radius:25px;
+    border:1px solid #ccc;
+    outline:none;
+}
+
+.contact-right textarea{
+    border-radius:20px;
+}
+
+.contact-right button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,var(--biru),var(--biru-muda));
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:linear-gradient(90deg,var(--biru),var(--biru-muda));
+    color:white;
+    padding:50px 8% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+}
+
+footer a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    margin:5px 0;
+}
+
+.copy{
+    text-align:center;
+    margin-top:30px;
+    border-top:1px solid rgba(255,255,255,.3);
+    padding-top:15px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    header{
+        flex-direction:row;
+    }
+
+    .contact{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe_oxsJnZemj-37djDN892f-vMN5eAcWjTBLbl3E5siT4XAEbWIQipwHRjDSxFGJPuNZU&usqp=CAU">
+<span>Wonderful Indonesia</span>
+</div>
+
+<div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav-menu">
+<a href="#home">Home</a>
+<a href="#event">Event</a>
+<a href="#destinasi">Destinasi</a>
+<a href="#testimoni">Testimoni</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+</header>
+
+<section class="menu" id="home">
+<div class="menu-text">
+<h1>Pesona Alam Indonesia</h1>
+<p>Keindahan alam dan budaya Nusantara yang menenangkan.</p>
+<button onclick="document.getElementById('destinasi').scrollIntoView({behavior:'smooth'})">
+Jelajahi Destinasi
+</button>
+</div>
+</section>
+
+<section id="event">
+<h2>Kalender Event</h2>
+<div class="slider">
+<div class="slide-track">
+
+<div class="slide">
+<img src="https://festivation.com/images/bali-arts-festival-2025-denpasar-guide.webp">
+<div><h3>Festival Bali</h3><p>Seni & budaya Bali</p></div>
+</div>
+
+<div class="slide">
+<img src="https://tse3.mm.bing.net/th/id/OIP.jcFO7pjCpE2y-Fj4pxlSmgHaEz?rs=1&pid=ImgDetMain&o=7&rm=3">
+<div><h3>Festival Prang Topat Lombok</h3><p>Simbol perdamaian dan toleransi antar umat beragama</p></div>
+</div>
+
+<div class="slide">
+<img src="https://tse1.mm.bing.net/th/id/OIP.SOmVoNJlxOpiDqvHDSmzywHaEC?rs=1&pid=ImgDetMain&o=7&rm=3">
+<div><h3>Tradisi Sekaten</h3><p>Tradisi mempringati hari Maulid nabi Muhammad SAW</p></div>
+</div>
+
+<!-- duplicate -->
+<div class="slide">
+<img src="https://festivation.com/images/bali-arts-festival-2025-denpasar-guide.webp">
+<div><h3>Festival Bali</h3><p>Seni & budaya Bali</p></div>
+</div>
+
+<div class="slide">
+<img src="https://tse3.mm.bing.net/th/id/OIP.jcFO7pjCpE2y-Fj4pxlSmgHaEz?rs=1&pid=ImgDetMain&o=7&rm=3">
+<div><h3>Festival Prang Topat Lombok</h3><p>Simbol perdamaian dan toleransi antar umat beragama</p></div>
+</div>
+
+<div class="slide">
+<img src="https://tse1.mm.bing.net/th/id/OIP.SOmVoNJlxOpiDqvHDSmzywHaEC?rs=1&pid=ImgDetMain&o=7&rm=3">
+<div><h3>Tradisi Sekaten</h3><p>Tradisi mempringati hari Maulid nabi Muhammad SAW</p></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="destinasi">
+<h2>Destinasi Wisata</h2>
+<div class="destinasi">
+
+<div class="card"><img src="https://pariwisataindonesia.id/wp-content/uploads/2022/07/pariwisataindonesia_rajaampat1-1600x900.jpg"><div><h3>Raja Ampat</h3><p>Surga laut tropis Indonesia.</p></div></div>
+<div class="card"><img src="https://tse4.mm.bing.net/th/id/OIP.8obmJ1_E-7kn2IHqFXD2EQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"><div><h3>Pulau Komodo</h3><p>Habitat komodo terbesar.</p></div></div>
+<div class="card"><img src="https://tse1.mm.bing.net/th/id/OIP.CATJxFfHOVv_ijy6lCkViAHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"><div><h3>Pura Ulun Danu Baratan</h3><p>Ikon Pulau Bali.</p></div></div>
+<div class="card"><img src="https://4.bp.blogspot.com/-K1rgB6-y2jg/WdmyCTd48FI/AAAAAAAAF0c/x0V4Lr2UxY808t0lq5ie5hyXlCMzGggMwCLcBGAs/s1600/Pesona%2BPantai%2BSenggigi%2BLombok.jpg"><div><h3>Pantai senggigi Lombok</h3><p>Pantai indah nan eksotis.</p></div></div>
+<div class="card"><img src="https://regalsprings.co.id/wp-content/uploads/2023/05/Danau-Toba.png"><div><h3>Danau Toba</h3><p>Danau Vulkanik terbedar didunia.</p></div></div>
+<div class="card"><img src="https://balijavaholidays.com/wp-content/uploads/2021/01/candi-borobudur-magelang.jpg"><div><h3>Candi Borobudur</h3><p>Candi terbesar di dunia.</p></div></div>
+<div class="card"><img src="https://th.bing.com/th/id/R.ffd37353a07af66dc052dd9cfe3d4034?rik=3vaFxwUPtuUl7Q&riu=http%3a%2f%2fanekatempatwisata.com%2fwp-content%2fuploads%2f2015%2f07%2fGunung-Bromo-Jawa-Timur.jpg&ehk=%2bW8JrahoHpml2NU6HxsKd%2b%2fQT2OxDAz3qCJPb5UfJTc%3d&risl=&pid=ImgRaw&r=0"><div><h3>Gunung Bromo</h3><p> Kaldera Tengger.</p></div></div>
+<div class="card"><img src="https://a.cdn-hotels.com/gdcs/production51/d1983/1a7e2818-045b-4fcc-973c-6d5f63a523ec.jpg"><div><h3>Nusa Penida</h3><p>Telur Emas Bali.</p></div></div>
+
+</div>
+</section>
+
+<section id="testimoni">
+<h2>Testimoni Wisatawan</h2>
+<div class="testimoni">
+<div class="testi"><p>Alam Indonesia sangat menenangkan.</p><b>- Andi</b></div>
+<div class="testi"><p>Budayanya luar biasa indah.</p><b>- Sinta</b></div>
+<div class="testi"><p>Pengalaman terbaik sepanjang hidup!</p><b>- Rudi</b></div>
+<div class="testi"><p>Ingin kembali lagi ke Indonesia.</p><b>- Maria</b></div>
+</div>
+</section>
+
+<section id="contact" class="contact-section">
+<div class="contact">
+<div class="contact-left">
+<h2>Hubungi Kami</h2>
+<p>Punya pertanyaan? Kirim pesan ke kami.</p>
+</div>
+<div class="contact-right">
+<input type="text" placeholder="Nama">
+<input type="email" placeholder="Email">
+<textarea rows="4" placeholder="Pesan"></textarea>
+<button onclick="kirimPesan()">Kirim Pesan</button>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>Wonderful Indonesia</h3>
+<p>Pesona alam dan budaya Nusantara.</p>
+</div>
+<div>
+<h3>Menu Cepat</h3>
+<a href="#">Home</a>
+<a href="#">Event</a>
+<a href="#">Destinasi</a>
+<a href="#">Contact</a>
+</div>
+<div>
+<h3>Ikuti Kami</h3>
+<a href="https://www.instagram.com" target="_blank">Instagram</a>
+<a href="https://wa.me/6281234567890" target="_blank">WhatsApp</a>
+</div>
+</div>
+<div class="copy">
+© 2026 Wonderful Indonesia
+</div>
+</footer>
+
+<script>
+function kirimPesan(){
+    alert("Pesan berhasil dikirim! Terima kasih sudah menghubungi kami 😊");
+}
+
+function toggleMenu(){
+    const nav = document.getElementById("nav-menu");
+    const overlay = document.getElementById("overlay");
+    const toggle = document.getElementById("menu-toggle");
+
+    nav.classList.toggle("active");
+    overlay.classList.toggle("active");
+
+    if(nav.classList.contains("active")){
+        toggle.innerHTML = "✖";
+    } else {
+        toggle.innerHTML = "☰";
+    }
+}
+
+/* Auto close saat klik link */
+document.querySelectorAll("#nav-menu a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("nav-menu").classList.remove("active");
+        document.getElementById("overlay").classList.remove("active");
+        document.getElementById("menu-toggle").innerHTML = "☰";
+    });
+});
+
+</script>
+</body>
+</html>
